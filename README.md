@@ -226,8 +226,3 @@ npm run format:check
 ## 📝 License
 
 This project is private and not licensed for public use.
-
-## 🤝 Contributing
-
-This is a take-home project. Contributions are not currently accepted.
-
