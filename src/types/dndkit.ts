@@ -10,13 +10,13 @@ export type SetNodeRef = (node: HTMLElement | null) => void;
  * Attributes to spread on the draggable node (aria, role, data-*, etc.).
  * Compatible with DraggableAttributes from @dnd-kit/core
  */
-export type DndAttributes = Record<string, any>;
+export type DndAttributes = Record<string, unknown>;
 
 /**
  * Event listeners map returned by dnd-kit. Keys are event names and values are
  * event handlers. Compatible with SyntheticListenerMap from @dnd-kit/core
  */
-export type DndListeners = Record<string, Function>;
+export type DndListeners = Record<string, (event: Event) => void>;
 
 /**
  * Transform object used by dnd-kit to describe the current translation / scale.

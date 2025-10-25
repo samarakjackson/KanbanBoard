@@ -17,8 +17,8 @@ function hasValue(v?: Spacing) {
   return v !== undefined && v !== null && v !== '';
 }
 
-function isResponsive(v: any): v is ResponsiveSpacing {
-  return v && typeof v === 'object' && !Array.isArray(v);
+function isResponsive(v: unknown): v is ResponsiveSpacing {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
 }
 
 function buildResponsiveClass(

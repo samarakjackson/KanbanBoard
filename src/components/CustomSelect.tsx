@@ -125,7 +125,8 @@ export const CustomSelect: FC<CustomSelectProps> = ({
     dropdownStyle.bottom = `${window.innerHeight - menuPosition.top}px`;
     dropdownStyle.marginBottom = '4px';
   } else {
-    dropdownStyle.top = `${menuPosition.top + buttonRef.current?.offsetHeight! || 0}px`;
+    const buttonHeight = buttonRef.current?.offsetHeight ?? 0;
+    dropdownStyle.top = `${menuPosition.top + buttonHeight}px`;
     dropdownStyle.marginTop = '4px';
   }
 
