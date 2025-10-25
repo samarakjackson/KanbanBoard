@@ -49,8 +49,7 @@ Next steps / suggestions
 - If you want TypeScript helpers for Zustand selectors, consider re-exporting the store type from `src/store`.
 
 If you'd like, I can:
+
 - Wire up IndexedDB persistence for the store.
 - Add a small e2e or unit test.
 - Replace `src/App.css` with Tailwind-only styles.
-
-
