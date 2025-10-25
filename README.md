@@ -12,6 +12,8 @@ This is a full-featured task board application that allows users to:
 - Persist task data locally using browser storage
 - View task details in a modal interface
 
+This project took approximately 12 hours to complete.
+
 ### Desktop Experience
 - Full drag-and-drop support using @dnd-kit
 - Drag tasks between columns to change status
