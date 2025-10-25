@@ -223,19 +223,6 @@ npm run format:check
 - Mobile Safari (iOS 14+)
 - Chrome Mobile (Android)
 
-## 🔄 Future Enhancements
-
-Potential improvements and features:
-- [ ] Backend API integration for multi-user support
-- [ ] Task search and filtering
-- [ ] Due dates and reminders
-- [ ] Task assignments and collaboration
-- [ ] Dark mode support
-- [ ] Keyboard shortcuts
-- [ ] Task templates
-- [ ] Export/import functionality
-- [ ] Task history and audit log
-
 ## 📝 License
 
 This project is private and not licensed for public use.
