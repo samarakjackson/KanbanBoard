@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Box, Flex } from './layout';
+import { IconButton } from './IconButton';
 
 interface BaseModalProps {
   isOpen: boolean;
@@ -45,53 +46,51 @@ export const BaseModal: React.FC<BaseModalProps> = ({
 
   return (
     <Box
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <Box
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-auto rounded-lg bg-white shadow-xl"
+        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg bg-white shadow-xl"
         onClick={(e) => e.stopPropagation()}
         p={0}
       >
-        {/* Header */}
         <Flex
           justify="between"
           align="center"
-          px={6}
-          py={4}
-          className="border-b border-gray-200"
+          px={4}
+          py={3}
+          className="flex-shrink-0 border-b border-gray-200 sm:px-6 sm:py-4"
         >
-          <h2 id="modal-title" className="text-2xl font-bold text-gray-900">
+          <h2
+            id="modal-title"
+            className="text-xl font-bold text-gray-900 sm:text-2xl"
+          >
             {title}
           </h2>
-          <button
+          <IconButton
+            variant="ghost"
             onClick={onClose}
-            className="text-gray-400 transition-colors hover:text-gray-600"
+            icon={
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            }
             aria-label="Close modal"
-          >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+            className="ml-2 flex-shrink-0"
+          />
         </Flex>
-
-        {/* Content */}
-        <Box px={6} py={4}>
-          {children}
-        </Box>
-
-        {/* Footer */}
+        {children}
         {footer && <Box className="border-t border-gray-200">{footer}</Box>}
       </Box>
     </Box>

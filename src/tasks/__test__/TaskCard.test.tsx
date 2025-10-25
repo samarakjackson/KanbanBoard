@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import TaskCard from './TaskCard';
-import { STATUS_TODO } from '../consts/tasks';
-import type { Task } from '../types/tasks';
+import { STATUS_TODO } from '../../consts/tasks.ts';
+import type { Task } from '../../types/tasks.ts';
+import TaskCard from '../TaskCard.tsx';
 
 describe('TaskCard', () => {
   it('renders title, description and status', () => {
@@ -10,6 +10,7 @@ describe('TaskCard', () => {
       title: 'Test Task',
       description: 'This is a test',
       status: STATUS_TODO,
+      order: 0,
     };
 
     render(<TaskCard task={task} />);

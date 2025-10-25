@@ -1,8 +1,7 @@
 import React from 'react';
 import {
   cls,
-  buildPadding,
-  buildMargin,
+  buildLayoutClasses,
   buildGap,
   buildFlexDirection,
   buildAlign,
@@ -18,37 +17,29 @@ interface FlexProps extends BaseLayoutProps {
   wrap?: boolean;
 }
 
-export const Flex: React.FC<FlexProps> = ({
-  children,
-  direction = 'row',
-  gap,
-  align,
-  justify,
-  wrap = false,
-  p,
-  px,
-  py,
-  pt,
-  pr,
-  pb,
-  pl,
-  m,
-  mx,
-  my,
-  mt,
-  mr,
-  mb,
-  ml,
-  className,
-  style,
-}) => {
+export const Flex: React.FC<FlexProps> = (props) => {
+  const {
+    children,
+    direction = 'row',
+    gap,
+    align,
+    justify,
+    wrap = false,
+    style,
+    ...rest
+  } = props;
+
   const dirClass = buildFlexDirection(direction);
   const gapClass = buildGap(gap);
   const alignClass = buildAlign(align);
   const justifyClass = buildJustify(justify);
   const wrapClass = wrap ? 'flex-wrap' : 'flex-nowrap';
-  const paddingClass = buildPadding(p, px, py, pt, pr, pb, pl);
-  const marginClass = buildMargin(m, mx, my, mt, mr, mb, ml);
+
+  // Build layout classes using the object-based API
+  const layoutClasses = buildLayoutClasses({
+    ...rest,
+  });
+
   const classes = cls(
     'flex',
     dirClass,
@@ -56,10 +47,9 @@ export const Flex: React.FC<FlexProps> = ({
     gapClass,
     alignClass,
     justifyClass,
-    paddingClass,
-    marginClass,
-    className
+    layoutClasses
   );
+
   return (
     <div className={classes} style={style}>
       {children}

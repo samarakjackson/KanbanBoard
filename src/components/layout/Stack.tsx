@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  cls,
-  buildPadding,
-  buildMargin,
-  buildGap,
-  buildAlign,
-  buildJustify,
-} from './utils';
+import { cls, buildLayoutClasses, buildStackDirection } from './utils';
 import type { BaseLayoutProps, Spacing } from './types';
 
 interface StackProps extends BaseLayoutProps {
@@ -17,55 +10,17 @@ interface StackProps extends BaseLayoutProps {
 }
 
 export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
-  (
-    {
-      children,
-      direction = 'col',
-      gap = 4,
-      align,
-      justify,
-      p,
-      px,
-      py,
-      pt,
-      pr,
-      pb,
-      pl,
-      m,
-      mx,
-      my,
-      mt,
-      mr,
-      mb,
-      ml,
-      className,
-      style,
-    },
-    ref
-  ) => {
-    const dirClass =
-      direction === 'col'
-        ? 'flex-col'
-        : direction === 'col-reverse'
-          ? 'flex-col-reverse'
-          : direction === 'row'
-            ? 'flex-row'
-            : 'flex-row-reverse';
-    const gapClass = buildGap(gap);
-    const alignClass = buildAlign(align);
-    const justifyClass = buildJustify(justify);
-    const paddingClass = buildPadding(p, px, py, pt, pr, pb, pl);
-    const marginClass = buildMargin(m, mx, my, mt, mr, mb, ml);
-    const classes = cls(
-      'flex',
-      dirClass,
-      gapClass,
-      alignClass,
-      justifyClass,
-      paddingClass,
-      marginClass,
-      className
-    );
+  (props: StackProps, ref) => {
+    const { direction, children, style, ...rest } = props;
+    const dirClass = buildStackDirection(direction);
+
+    // Build layout classes using the object-based API
+    const layoutClasses = buildLayoutClasses({
+      ...rest,
+    });
+
+    const classes = cls('flex', dirClass, layoutClasses);
+
     return (
       <div ref={ref} className={classes} style={style}>
         {children}

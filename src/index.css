@@ -3,13 +3,34 @@
 html,
 body {
   margin: 0;
-  min-height: 100vh;
-  max-height: 100vh;
-  overflow-y: hidden;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 #root {
   height: 100vh;
-  overflow-y: auto;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Prevent scrollbar from jumping during drag and drop */
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  height: 6px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 3px;
 }
 

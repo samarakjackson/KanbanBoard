@@ -31,10 +31,11 @@ export const useDragAndDrop = ({
   const [activeTask, setActiveTask] = useState<Task | null>(null);
 
   // Configure sensors for drag interactions
+  // Use PointerSensor with distance-based activation for both desktop and mobile
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        distance: 8, // Require 8px movement before drag starts
+        distance: 10, // Require 10px movement before drag starts (helps differentiate from taps)
       },
     })
   );
@@ -47,25 +48,20 @@ export const useDragAndDrop = ({
     const task = Object.values(tasks)
       .flat()
       .find((t) => t.id === taskId);
-    console.log('Drag started:', { taskId, task });
     setActiveTask(task || null);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
-    console.log('Drag ended:', { active: active.id, over: over?.id });
     setActiveTask(null);
 
     if (!over) {
-      console.log('No drop target detected');
       return;
     }
 
     // Convert string ID back to number
     const activeId = Number(active.id);
     const overId = over.id;
-
-    console.log('Drop target:', overId);
 
     // Find the task being dragged
     const activeTask = Object.values(tasks)
@@ -82,8 +78,6 @@ export const useDragAndDrop = ({
 
     if (overTask) {
       // Dropping on another task - reorder
-      console.log('Dropping on task:', overTask.id, 'order:', overTask.order);
-
       // If dropping on a task in a different column, move to that column at that position
       // If dropping on a task in the same column, reorder
       reorderTask(activeId, overTask.status, overTask.order);
@@ -96,8 +90,6 @@ export const useDragAndDrop = ({
         overStatus === STATUS_IN_PROGRESS ||
         overStatus === STATUS_DONE
       ) {
-        console.log('Moving task to:', overStatus, 'from:', activeTask?.status);
-
         if (activeTask && activeTask.status !== overStatus) {
           // Determine direction based on status transition
           const currentStatus = activeTask.status;
@@ -114,8 +106,6 @@ export const useDragAndDrop = ({
           ) {
             direction = 'back';
           }
-
-          console.log('Updating status with direction:', direction);
           updateStatus(activeId, direction);
         }
       }

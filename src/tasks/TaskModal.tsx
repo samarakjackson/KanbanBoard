@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { BaseModal } from '../components/BaseModal';
 import { Box, Flex, Stack } from '../components/layout';
+import { Button } from '../components/Button';
+import { CustomSelect } from '../components/CustomSelect';
 import { STATUS_CONFIG } from '../consts/tasks';
 import type { Task } from '../types/tasks';
 
@@ -10,7 +12,7 @@ interface TaskModalProps {
   task?: Task;
   onUpdate?: (taskId: number, updates: Partial<Omit<Task, 'id'>>) => void;
   onCreate?: (task: { title: string; description: string }) => void;
-  mode?: 'create' | 'edit';
+  editOpen?: boolean;
 }
 
 /**
@@ -19,31 +21,33 @@ interface TaskModalProps {
  * A modal specifically for viewing and editing tasks.
  * Handles task-specific logic including edit mode and form state.
  */
-export const TaskModal: React.FC<TaskModalProps> = ({
+export const TaskModal: FC<TaskModalProps> = ({
   isOpen,
   onClose,
   task,
   onUpdate,
   onCreate,
-  mode = 'edit',
+  editOpen = false,
 }) => {
-  const [isEditing, setIsEditing] = React.useState(mode === 'create');
-  const [editTitle, setEditTitle] = React.useState('');
-  const [editDescription, setEditDescription] = React.useState('');
-  const [editStatus, setEditStatus] = React.useState('TODO');
+  const isCreateMode = !task && onCreate;
+  const [isEditing, setIsEditing] = useState(editOpen);
+  const [editTitle, setEditTitle] = useState('');
+  const [editDescription, setEditDescription] = useState('');
+  const [editStatus, setEditStatus] = useState('todo');
 
   useEffect(() => {
-    if (mode === 'create') {
+    if (isCreateMode) {
       setIsEditing(true);
       setEditTitle('');
       setEditDescription('');
-      setEditStatus('TODO');
-    } else if (isEditing && task) {
+      setEditStatus('todo');
+    } else if (task) {
+      setIsEditing(editOpen);
       setEditTitle(task.title);
       setEditDescription(task.description);
       setEditStatus(task.status);
     }
-  }, [isEditing, task, isOpen, mode]);
+  }, [task, isOpen, editOpen, isCreateMode]);
 
   const handleClose = () => {
     setIsEditing(false);
@@ -51,7 +55,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
   };
 
   const handleSave = () => {
-    if (mode === 'create' && onCreate) {
+    if (isCreateMode && onCreate) {
       onCreate({
         title: editTitle,
         description: editDescription,
@@ -68,7 +72,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
   };
 
   const handleGoBack = () => {
-    if (mode === 'create') {
+    if (isCreateMode) {
       handleClose();
     } else if (task) {
       // Reset form fields to original values
@@ -82,7 +86,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
   const renderContent = () => {
     if (isEditing) {
       return (
-        <Stack direction="col" gap={4}>
+        <Stack direction="col" gap={4} p={4}>
           <Box>
             <label
               htmlFor="edit-title"
@@ -95,7 +99,8 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               type="text"
               value={editTitle}
               onChange={(e) => setEditTitle(e.target.value)}
-              className="w-full rounded border border-gray-300 px-3 py-2 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 focus:outline-none"
+              className="w-full rounded border border-gray-300 px-3 py-2 text-base focus:border-violet-500 focus:ring-2 focus:ring-violet-200 focus:outline-none"
+              style={{ fontSize: '16px' }}
             />
           </Box>
 
@@ -111,11 +116,12 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               value={editDescription}
               onChange={(e) => setEditDescription(e.target.value)}
               rows={6}
-              className="w-full rounded border border-gray-300 px-3 py-2 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 focus:outline-none"
+              className="w-full rounded border border-gray-300 px-3 py-2 text-base focus:border-violet-500 focus:ring-2 focus:ring-violet-200 focus:outline-none"
+              style={{ fontSize: '16px' }}
             />
           </Box>
 
-          {mode === 'edit' && (
+          {!isCreateMode && (
             <Box>
               <label
                 htmlFor="edit-status"
@@ -123,16 +129,15 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               >
                 Status
               </label>
-              <select
+              <CustomSelect
                 id="edit-status"
                 value={editStatus}
-                onChange={(e) => setEditStatus(e.target.value)}
-                className="w-full rounded border border-gray-300 px-3 py-2 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 focus:outline-none"
-              >
-                <option value="TODO">To Do</option>
-                <option value="IN_PROGRESS">In Progress</option>
-                <option value="DONE">Done</option>
-              </select>
+                onChange={setEditStatus}
+                options={Object.values(STATUS_CONFIG).map((config) => ({
+                  value: config.id,
+                  label: config.title,
+                }))}
+              />
             </Box>
           )}
         </Stack>
@@ -142,7 +147,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
     if (!task) return null;
 
     return (
-      <Stack direction="col" gap={4}>
+      <Stack direction="col" gap={4} p={4}>
         <Flex align="center" gap={2}>
           <span className="text-sm font-semibold text-gray-700">Status:</span>
           <span className="inline-block rounded bg-gray-100 px-3 py-1 text-sm">
@@ -173,37 +178,25 @@ export const TaskModal: React.FC<TaskModalProps> = ({
         <Flex gap={2}>
           {isEditing ? (
             <>
-              <button
-                onClick={handleGoBack}
-                className="rounded border border-gray-300 bg-white px-4 py-2 text-gray-700 transition-colors hover:bg-gray-50"
-              >
-                {mode === 'create' ? 'Cancel' : '← Go Back'}
-              </button>
-              <button
-                onClick={handleSave}
-                className="rounded bg-violet-600 px-4 py-2 text-white transition-colors hover:bg-violet-700"
-              >
-                {mode === 'create' ? 'Create Task' : 'Save Changes'}
-              </button>
+              <Button onClick={handleGoBack} color="white">
+                Cancel
+              </Button>
+              <Button onClick={handleSave} color="violet">
+                Save
+              </Button>
             </>
           ) : (
             onUpdate && (
-              <button
-                onClick={() => setIsEditing(true)}
-                className="rounded bg-violet-600 px-4 py-2 text-white transition-colors hover:bg-violet-700"
-              >
+              <Button onClick={() => setIsEditing(true)} color="violet">
                 Edit Task
-              </button>
+              </Button>
             )
           )}
         </Flex>
         {!isEditing && (
-          <button
-            onClick={handleClose}
-            className="rounded bg-violet-600 px-4 py-2 text-white transition-colors hover:bg-violet-700"
-          >
+          <Button onClick={handleClose} color="violet">
             Close
-          </button>
+          </Button>
         )}
       </Flex>
     );
@@ -214,8 +207,8 @@ export const TaskModal: React.FC<TaskModalProps> = ({
       isOpen={isOpen}
       onClose={handleClose}
       title={
-        mode === 'create'
-          ? 'Create New Task'
+        isCreateMode
+          ? 'Create Task'
           : isEditing
             ? 'Edit Task'
             : task?.title || ''
