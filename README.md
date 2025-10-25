@@ -14,6 +14,12 @@ This is a full-featured task board application that allows users to:
 
 This project took approximately 12 hours to complete.
 
+I had a few difficulties with the drag-and-drop implementation on mobile, but it is actually not ideal to really use drag-and-drop on mobile.
+This caused me to rethink the implementation and use a dropdown instead.
+I also included editing tasks, which was not in the original requirements, but I felt it was an important feature for a task management app.
+
+
+
 ### Desktop Experience
 - Full drag-and-drop support using @dnd-kit
 - Drag tasks between columns to change status
